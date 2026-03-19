@@ -90,7 +90,6 @@ in
       "github:mdaniels5757"
       "github:mweinelt"
       "github:ryantm"
-      "github:zimbatm"
       "github:zowoq"
     ];
     inherit buildSystems;
