@@ -24,8 +24,13 @@ provider "github" {
   owner = "nix-community"
 }
 
+variable "hydra_admin_password" {
+  ephemeral = true
+  sensitive = true
+}
+
 provider "hydra" {
   host     = "https://hydra.nix-community.org"
-  password = ephemeral.sops_file.nix-community.data["HYDRA_PASSWORD"]
+  password = var.hydra_admin_password
   username = "admin"
 }
