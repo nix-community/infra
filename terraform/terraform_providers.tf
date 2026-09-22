@@ -6,17 +6,10 @@ terraform {
     hydra = {
       source = "DeterminateSystems/hydra"
     }
-    sops = {
-      source = "carlpett/sops"
-    }
     tfe = {
       source = "hashicorp/tfe"
     }
   }
-}
-
-ephemeral "sops_file" "nix-community" {
-  source_file = "secrets.yaml"
 }
 
 provider "github" {
