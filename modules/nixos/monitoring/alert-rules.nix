@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ inputs, lib, ... }:
 {
   srvos.prometheus = {
     ruleGroups.srvosAlerts.alertRules =
@@ -20,6 +20,16 @@
         };
 
         HostMemoryUnderMemoryPressure.expr = lib.mkForce ''rate(kernel_vmstat_pgmajfault{host!~"build.*"}[1m]) > 1000'';
+
+        HQRMachines =
+          let
+            instances = builtins.length inputs.self.nixosConfigurations.build03.config.services.hydra-queue-runner-dev.settings.tokenPaths;
+          in
+          {
+            expr = "hydraqueuerunner_machines_total != ${toString instances}";
+            for = "15m";
+            annotations.description = "Hydra Queue Runner is missing machines";
+          };
 
         Load15.expr = lib.mkForce ''system_load15 / system_n_cpus{host!~"(build|darwin).*"} >= 2.0'';
 
