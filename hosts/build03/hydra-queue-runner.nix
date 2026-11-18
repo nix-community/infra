@@ -1,9 +1,24 @@
-{ config, inputs, ... }:
+{
+  config,
+  inputs,
+  lib,
+  ...
+}:
 let
-  secret = {
-    owner = "hydra-queue-runner";
-    sopsFile = "${inputs.self}/modules/secrets/hydra-queue-builder.yaml";
-  };
+  instances =
+    hosts:
+    builtins.concatMap (
+      host:
+      map (instance: "${host}-${instance}") (
+        builtins.attrNames (hosts.${host}.config.services.hydra-queue-builder-dev.instances or { })
+      )
+    ) (builtins.attrNames hosts);
+
+  tokens = [
+    "build03-freebsd"
+  ]
+  ++ instances inputs.self.nixosConfigurations
+  ++ instances inputs.self.darwinConfigurations;
 in
 {
   imports = [
@@ -14,12 +29,10 @@ in
     "http://localhost:${toString config.services.hydra-queue-runner-dev.rest.port}/metrics" # queue runner
   ];
 
-  sops.secrets = {
-    hydra-queue-builder-token-build03 = secret;
-    hydra-queue-builder-token-build04 = secret;
-    hydra-queue-builder-token-darwin02 = secret;
-    hydra-queue-builder-token-build03-freebsd = secret;
-  };
+  sops.secrets = lib.genAttrs (map (name: "hydra-queue-builder-token-${name}") tokens) (_: {
+    owner = "hydra-queue-runner";
+    sopsFile = "${inputs.self}/modules/secrets/hydra-queue-builder.yaml";
+  });
 
   services.hydra-queue-runner-dev = {
     enable = true;
@@ -27,12 +40,7 @@ in
       maxUnsupportedTimeInS = 10800;
       queueTriggerTimerInS = 300;
       useSubstitutes = true;
-      tokenPaths = [
-        config.sops.secrets.hydra-queue-builder-token-build03.path
-        config.sops.secrets.hydra-queue-builder-token-build04.path
-        config.sops.secrets.hydra-queue-builder-token-darwin02.path
-        config.sops.secrets.hydra-queue-builder-token-build03-freebsd.path
-      ];
+      tokenPaths = map (name: config.sops.secrets."hydra-queue-builder-token-${name}".path) tokens;
     };
     rest.port = 9090;
   };
