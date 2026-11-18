@@ -1,10 +1,31 @@
 {
   config,
   inputs,
+  lib,
   pkgs,
   ...
 }:
+let
+  cfg = config.nixCommunity.hydra;
+
+  supported = lib.unique (
+    lib.concatMap (instance: instance.supportedFeatures or [ ]) (lib.attrValues cfg.instances)
+  );
+
+  features = lib.mapAttrs (
+    _: settings:
+    settings
+    // {
+      supportedFeatures = lib.subtractLists (lib.subtractLists (settings.supportedFeatures or [ ]
+      ) supported) config.nix.settings.system-features;
+    }
+  ) cfg.instances;
+in
 {
+  options.nixCommunity.hydra.instances = lib.mkOption {
+    type = lib.types.attrsOf lib.types.anything;
+    default = { };
+  };
   config = {
     assertions = [
       {
@@ -25,16 +46,19 @@
 
     nix.settings.timeout = toString (60 * 60 * 3);
 
-    sops.secrets.hydra-queue-builder = {
-      key = "hydra-queue-builder-token-${config.networking.hostName}";
-      owner = "hydra-queue-builder";
-      sopsFile = "${inputs.self}/modules/secrets/hydra-queue-builder.yaml";
-    };
-
-    services.hydra-queue-builder-dev = {
-      enable = true;
-      authorizationFile = config.sops.secrets.hydra-queue-builder.path;
+    services.hydra-queue-builder-dev.instances = lib.mapAttrs (name: settings: {
+      inherit settings;
       queueRunnerAddr = "https://queue-runner.hydra.nix-community.org";
-    };
+      authorizationFile = config.sops.secrets."hydra-queue-builder-${name}".path;
+    }) features;
+
+    sops.secrets = lib.mapAttrs' (name: _: {
+      name = "hydra-queue-builder-${name}";
+      value = {
+        key = "hydra-queue-builder-token-${config.networking.hostName}-${name}";
+        owner = "hydra-queue-builder";
+        sopsFile = "${inputs.self}/modules/secrets/hydra-queue-builder.yaml";
+      };
+    }) cfg.instances;
   };
 }
