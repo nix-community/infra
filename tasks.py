@@ -1,6 +1,7 @@
 # ruff: noqa: ARG001, S603, S607
 import json
 import os
+import shlex
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -153,6 +154,65 @@ def decrypt_host_key(flake_attr: str, tmpdir: str) -> None:
         f'["ssh_host_ed25519_key"]["{flake_attr}"]',
     )
     decrypt("var/lib/secrets/initrd_host_ed25519_key", '["initrd_host_ed25519_key"]')
+
+
+@task
+def deploy_keys(c: Context, hosts: str) -> None:
+    """
+    Decrypt and deploy host private keys. Use inv deploy-keys --hosts build01,darwin01
+    """
+    g = DeployGroup(get_hosts(hosts))
+
+    def keys(h: DeployHost) -> None:
+        hostname = h.host.removesuffix(".nix-community.org")
+        key_paths = ["var/lib/secrets/ssh_host_ed25519_key"]
+
+        if h.host.startswith("darwin"):
+            target = f"{h.user}@{h.host}"
+            owner, group, mode = "root", "wheel", "600"
+        else:
+            target = f"{h.host}"
+            owner, group, mode = "root", "root", "400"
+            key_paths.append("var/lib/secrets/initrd_host_ed25519_key")
+
+        with TemporaryDirectory() as tmpdir:
+            decrypt_host_key(hostname, tmpdir)
+
+            for key in key_paths:
+                local = Path(tmpdir) / key
+                remote = f"/{key}"
+
+                script = f"""
+                set -eu
+                dir=/var/lib/secrets
+                mkdir -p "$dir"
+                umask 077
+
+                tmp=$(mktemp "$dir/.key.XXXXXX")
+                trap 'rm -f "$tmp"' EXIT
+
+                cat > "$tmp"
+                chown {owner}:{group} "$tmp"
+                chmod {mode} "$tmp"
+                mv -f "$tmp" {shlex.quote(remote)}
+                """
+
+                install_cmd = [
+                    "ssh",
+                    target,
+                    *h._build_ssh_opts(verbose_ssh=False),  # noqa: SLF001
+                    f"sudo sh -c {shlex.quote(script)}",
+                ]
+
+                subprocess.run(
+                    install_cmd,
+                    input=local.read_bytes(),
+                    check=True,
+                )
+
+        h.run("ls -la /var/lib/secrets")
+
+    g.run_function(keys)
 
 
 @task
