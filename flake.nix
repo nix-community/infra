@@ -159,6 +159,13 @@
               inherit (pkgs.hydraPackages) hydra-tests;
               nixbot-tests = inputs'.nixbot.packages.nixbot.tests.pytest;
               nixbot-effects-tests = inputs'.nixbot.packages.nixbot-effects.tests.pytest;
+              outpaths = pkgs.writeText "outpaths.json" (
+                builtins.toJSON (
+                  builtins.mapAttrs (
+                    _: n: builtins.unsafeDiscardStringContext n.config.system.build.toplevel
+                  ) self.nixosConfigurations
+                )
+              );
             }
             // lib.mapAttrs' (name: value: lib.nameValuePair "nixosTests-${name}" value) {
               inherit (pkgs.nixosTests)
