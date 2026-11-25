@@ -23,10 +23,10 @@
       imports = [
         ./dev/dnscontrol.nix
         ./dev/docs.nix
-        ./dev/effect-deploy.nix
-        ./dev/effect-pages.nix
-        ./dev/effect-repo-list.nix
-        ./dev/effect-update-lock.nix
+        ./effects/deploy.nix
+        ./effects/pages.nix
+        ./effects/repo-list.nix
+        ./effects/update-lock.nix
         ./dev/kernel-test.nix
         ./dev/shell.nix
         ./dev/sops.nix
