@@ -27,6 +27,7 @@
         ./dev/effect-pages.nix
         ./dev/effect-repo-list.nix
         ./dev/effect-update-lock.nix
+        ./dev/kernel-test.nix
         ./dev/sops.nix
         ./dev/terraform.nix
         ./modules
@@ -108,9 +109,6 @@
                 (lib.filterAttrs (_: config: config.pkgs.stdenv.buildPlatform.system == system))
                   self.nixbsdConfigurations
               )
-          // pkgs.lib.optionalAttrs (system == "aarch64-linux" || system == "x86_64-linux") {
-            nixosTests-kernel-clang-lto = pkgs.callPackage ./dev/kernel-test.nix { inherit inputs; };
-          }
           // pkgs.lib.optionalAttrs (system == "x86_64-linux") (
             let
               inherit (pkgs.nixosTests.victoriametrics)
