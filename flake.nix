@@ -57,10 +57,10 @@
       imports = [
         ./dev/dnscontrol.nix
         ./dev/docs.nix
-        ./dev/effect-deploy.nix
-        ./dev/effect-flake-update.nix
-        ./dev/effect-pages.nix
-        ./dev/effect-repo-list.nix
+        ./effects/deploy.nix
+        ./effects/flake-update.nix
+        ./effects/pages.nix
+        ./effects/repo-list.nix
         ./dev/kernel-test.nix
         ./dev/shell.nix
         ./dev/sops.nix
