@@ -112,6 +112,22 @@
         "type": "github"
       }
     },
+    "import-tree": {
+      "locked": {
+        "lastModified": 1796692554,
+        "narHash": "sha256-F3ZqLJAu0JScvjStgld9T10FEpYGH01hyOCpzGH7VYc=",
+        "owner": "qowoz",
+        "repo": "import-tree",
+        "rev": "a3384fb1135df360dfb33f60a396ac9735dff375",
+        "type": "github"
+      },
+      "original": {
+        "owner": "qowoz",
+        "ref": "downstream",
+        "repo": "import-tree",
+        "type": "github"
+      }
+    },
     "lite-config": {
       "locked": {
         "lastModified": 1748349708,
@@ -294,6 +310,7 @@
         "flake-parts": "flake-parts",
         "hercules-ci-effects": "hercules-ci-effects",
         "hydra": "hydra",
+        "import-tree": "import-tree",
         "lite-config": "lite-config",
         "nix-darwin": "nix-darwin",
         "nix-index-database": "nix-index-database",

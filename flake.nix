@@ -23,6 +23,7 @@
     hercules-ci-effects.url = "github:qowoz/hercules-ci-effects/infra";
     hydra.flake = false;
     hydra.url = "github:qowoz/hydra/downstream";
+    import-tree.url = "github:qowoz/import-tree/downstream";
     lite-config.url = "github:yelite/lite-config";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
     nix-darwin.url = "github:nix-darwin/nix-darwin";
@@ -55,17 +56,10 @@
       systems = import inputs.systems;
 
       imports = [
-        ./dev/dnscontrol.nix
-        ./dev/docs.nix
-        ./effects/deploy.nix
-        ./effects/flake-update.nix
-        ./effects/pages.nix
-        ./effects/repo-list.nix
-        ./dev/kernel-test.nix
-        ./dev/shell.nix
-        ./dev/sops.nix
-        ./dev/terraform.nix
-        ./dev/treefmt.nix
+        (inputs.import-tree.filterNot (f: inputs.nixpkgs.lib.hasInfix "packages.nix" f) [
+          ./dev
+          ./effects
+        ])
         ./modules
         inputs.hercules-ci-effects.flakeModule
         inputs.lite-config.flakeModule
