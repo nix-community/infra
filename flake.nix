@@ -31,6 +31,7 @@
         ./dev/shell.nix
         ./dev/sops.nix
         ./dev/terraform.nix
+        ./dev/treefmt.nix
         ./modules
         inputs.hercules-ci-effects.flakeModule
         inputs.lite-config.flakeModule
@@ -79,11 +80,6 @@
           ...
         }:
         {
-          treefmt = {
-            flakeCheck = system == "x86_64-linux";
-            imports = [ ./dev/treefmt.nix ];
-          };
-
           apps.nixos-anywhere = {
             type = "app";
             program = lib.getExe pkgs.nixos-anywhere;
