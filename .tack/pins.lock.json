@@ -6,6 +6,7 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "hercules-ci-effects": "github:qowoz/hercules-ci-effects/infra",
     "hydra": "github:qowoz/hydra/downstream",
+    "import-tree": "github:denful/import-tree",
     "lite-config": "github:yelite/lite-config",
     "nix-darwin": "github:nix-darwin/nix-darwin",
     "nix-index-database": "github:nix-community/nix-index-database",
@@ -78,6 +79,15 @@
       "hash": "sha256-RujxTlVbsJK4BepXuoN3hEHOSE6FXY3PLlfvqak9ZbI=",
       "outHash": "sha256-OMvxh5D9FkUy8ETPlFRYkFkcwIve1syO7lsvV+XqF5U="
     },
+    "public": true
+  },
+  "import-tree": {
+    "type": "github",
+    "owner": "denful",
+    "repo": "import-tree",
+    "rev": "eb1b52eaecc57f7c136d07ae8a93e724dfecac46",
+    "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
+    "lastModified": 1788467110,
     "public": true
   },
   "lite-config": {

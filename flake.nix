@@ -21,17 +21,10 @@
       systems = import inputs.systems;
 
       imports = [
-        ./dev/dnscontrol.nix
-        ./dev/docs.nix
-        ./effects/deploy.nix
-        ./effects/pages.nix
-        ./effects/repo-list.nix
-        ./effects/update-lock.nix
-        ./dev/kernel-test.nix
-        ./dev/shell.nix
-        ./dev/sops.nix
-        ./dev/terraform.nix
-        ./dev/treefmt.nix
+        (inputs.import-tree.filterNot (f: inputs.nixpkgs.lib.hasInfix "packages.nix" f) [
+          ./dev
+          ./effects
+        ])
         ./modules
         inputs.hercules-ci-effects.flakeModule
         inputs.lite-config.flakeModule

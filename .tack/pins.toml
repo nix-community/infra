@@ -28,6 +28,9 @@ url = "github:qowoz/hercules-ci-effects/infra"
 url = "github:qowoz/hydra/downstream"
 type = "fetch"
 
+[inputs.import-tree]
+url = "github:denful/import-tree"
+
 [inputs.lite-config]
 url = "github:yelite/lite-config"
 
