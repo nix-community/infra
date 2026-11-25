@@ -62,6 +62,7 @@
         ./dev/effect-pages.nix
         ./dev/effect-repo-list.nix
         ./dev/kernel-test.nix
+        ./dev/shell.nix
         ./dev/sops.nix
         ./dev/terraform.nix
         ./modules
@@ -112,9 +113,6 @@
           ...
         }:
         {
-          imports = [
-            ./dev/shell.nix
-          ];
           treefmt = {
             flakeCheck = system == "x86_64-linux";
             imports = [ ./dev/treefmt.nix ];
