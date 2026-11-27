@@ -22,6 +22,7 @@ in
           shellcheck.enable = true;
           statix.enable = true;
           terraform.enable = true;
+          tombi.enable = true;
         };
 
         programs.shfmt = {
