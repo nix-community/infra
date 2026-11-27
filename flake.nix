@@ -122,6 +122,11 @@
             imports = [ ./dev/treefmt.nix ];
           };
 
+          apps.nixos-anywhere = {
+            type = "app";
+            program = lib.getExe pkgs.nixos-anywhere;
+          };
+
           checks = {
             inherit (self') formatter;
             inherit (pkgs.hydraPackages) hydra-rust-tests;
