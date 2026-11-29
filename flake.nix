@@ -59,9 +59,9 @@
         ./dev/dnscontrol.nix
         ./dev/docs.nix
         ./dev/effect-deploy.nix
-        ./dev/effect-flake-update.nix
         ./dev/effect-pages.nix
         ./dev/effect-repo-list.nix
+        ./dev/effect-update-lock.nix
         ./dev/sops.nix
         ./dev/terraform.nix
         ./modules
