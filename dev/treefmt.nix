@@ -1,6 +1,8 @@
 { pkgs, ... }:
 let
-  excludes = [ ];
+  excludes = [
+    ".tack/default.nix"
+  ];
 in
 {
   # Used to find the project root
