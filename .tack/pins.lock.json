@@ -1,6 +1,6 @@
 {
   "$declared": {
-    "crane": "github:ipetkov/crane/v0.24.0",
+    "crane": "github:ipetkov/crane",
     "disko": "github:nix-community/disko",
     "flake-compat": "github:NixOS/flake-compat",
     "flake-parts": "github:hercules-ci/flake-parts",
@@ -27,7 +27,9 @@
     "rev": "692f7e9ef2ece8125b466f66f2af532b3edaed0d",
     "narHash": "sha256-lWhBbBvC05/xwivKBBiM2YNizpmgqCgyOIzomvRuwxs=",
     "lastModified": 1787326676,
-    "public": true
+    "public": true,
+    "tag": "v0.24.0",
+    "version": "0.24.0"
   },
   "disko": {
     "type": "github",
