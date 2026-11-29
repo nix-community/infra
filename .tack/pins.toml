@@ -43,10 +43,11 @@ url = "github:qowoz/nixbsd/infra"
 follows = { nixpkgs = "nixbsd-nixpkgs" }
 
 [inputs.nixbsd-nixpkgs]
-url = "git+https://github.com/NixOS/nixpkgs?shallow=1&rev=91e8120f66d9b1e913e53d97ac4b20974f2cf196"
+url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst"
+frozen = true
 
 [inputs.nixpkgs]
-url = "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixos-unstable-small"
+url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst"
 
 [inputs.nur-update]
 url = "github:nix-community/nur-update"
