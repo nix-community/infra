@@ -9,7 +9,7 @@
     "lite-config": "github:yelite/lite-config",
     "nix-darwin": "github:nix-darwin/nix-darwin",
     "nix-index-database": "github:nix-community/nix-index-database",
-    "nixbot": "github:qowoz/nixbot/infra",
+    "nixbot": "github:Mic92/nixbot",
     "nixbsd": "github:qowoz/nixbsd/infra",
     "nixbsd-nixpkgs": "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst",
@@ -109,12 +109,25 @@
   },
   "nixbot": {
     "type": "github",
-    "owner": "qowoz",
+    "owner": "Mic92",
     "repo": "nixbot",
-    "rev": "2373a66e4b8755e056e30c6b80a3f9951f14de76",
-    "narHash": "sha256-wQbB1P/fu6wuZm/qxlBxK9oTh+yyGQB5eDOAx8TfWS4=",
-    "lastModified": 1796279538,
-    "public": true
+    "rev": "21b4bfd2c669e576d98c4ebe7587671d1c4c59fc",
+    "narHash": "sha256-KapD+CB0ot7jPfP1W6IwdEYjGKacsDql4JA1KuJmvWQ=",
+    "lastModified": 1796279545,
+    "patched": {
+      "path": "/nix/store/0yfs73mzhvk3s3c8bv35kfg0z67hs0y9-source",
+      "narHash": "sha256-5O0lKB1Dq02hjOHWgUGLKdI/ensjc5y6XW5+LCG4L8o=",
+      "lastModified": 1796279545,
+      "patches": [
+        {
+          "source": "https://github.com/qowoz/nixbot/commit/2c6a7cb61b0c16f9bcb1d0fba8e7efca44c3b01a",
+          "url": "https://github.com/qowoz/nixbot/commit/2c6a7cb61b0c16f9bcb1d0fba8e7efca44c3b01a",
+          "file": "patches/nixbot/2c6a7cb61b0c.patch",
+          "sha256": "fc14bda4f1bb02b00b0436f4d8781dcf16adb9c41c0e3fbabf19c4ac22ebe9b8"
+        }
+      ],
+      "diff": "a8ad71b28f219e437c595e57ce7014ba0bba8aa4e9c69aaa95462481c6f451fd"
+    }
   },
   "nixbsd": {
     "type": "github",
