@@ -23,6 +23,9 @@
         pkgs.harmonia
       ];
       script = builtins.readFile "${inputs.self}/modules/shared/free-space.bash";
+      environment = {
+        DELETE_GENERATIONS = "14d";
+      };
     };
 
     # Bump the open files limit so that non-root users can run NixOS VM tests
