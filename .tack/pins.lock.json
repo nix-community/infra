@@ -11,8 +11,8 @@
     "nix-index-database": "github:nix-community/nix-index-database",
     "nixbot": "github:qowoz/nixbot/infra",
     "nixbsd": "github:qowoz/nixbsd/infra",
-    "nixbsd-nixpkgs": "git+https://github.com/NixOS/nixpkgs?shallow=1&rev=91e8120f66d9b1e913e53d97ac4b20974f2cf196",
-    "nixpkgs": "git+https://github.com/NixOS/nixpkgs?shallow=1&ref=nixos-unstable-small",
+    "nixbsd-nixpkgs": "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst",
+    "nixpkgs": "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst",
     "nur-update": "github:nix-community/nur-update",
     "quadlet-nix": "github:mirkolenz/quadlet-nix",
     "sops-nix": "github:Mic92/sops-nix",
@@ -124,19 +124,17 @@
     "public": true
   },
   "nixbsd-nixpkgs": {
-    "type": "git",
-    "url": "https://github.com/NixOS/nixpkgs",
-    "ref": "HEAD",
-    "rev": "91e8120f66d9b1e913e53d97ac4b20974f2cf196",
-    "narHash": "sha256-uRBNlJWqI5kxovbdMgHynFthg6E8OSIaeKHVMWzNkj4=",
-    "lastModified": 1795439858
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1136013.0324824d391a/nixexprs.tar.zst?lastModified=1796380706&rev=0324824d391a4e41433870897588d2e97cd8b812",
+    "rev": "0324824d391a4e41433870897588d2e97cd8b812",
+    "narHash": "sha256-I9/kcyw5I8V1AAnALPJdcpz76CvGLldlE/4Uy4M619U=",
+    "lastModified": 1796380706
   },
   "nixpkgs": {
-    "type": "git",
-    "url": "https://github.com/NixOS/nixpkgs",
-    "ref": "refs/heads/nixos-unstable-small",
+    "type": "tarball",
+    "url": "https://releases.nixos.org/nixos/unstable-small/nixos-27.05pre1136013.0324824d391a/nixexprs.tar.zst?lastModified=1796380706&rev=0324824d391a4e41433870897588d2e97cd8b812",
     "rev": "0324824d391a4e41433870897588d2e97cd8b812",
-    "narHash": "sha256-xZgHBjmkwYwH6LEZdWC8D0Oaw9jyeLmDOIJXT5mJqxw=",
+    "narHash": "sha256-I9/kcyw5I8V1AAnALPJdcpz76CvGLldlE/4Uy4M619U=",
     "lastModified": 1796380706
   },
   "nur-update": {
