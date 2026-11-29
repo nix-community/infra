@@ -36,21 +36,6 @@
         "type": "github"
       }
     },
-    "empty": {
-      "locked": {
-        "lastModified": 1708697125,
-        "narHash": "sha256-JeMK8G1oabQTSpqXhYaYtPRak4m6z1xxyRKf8CvHy14=",
-        "owner": "nix-systems",
-        "repo": "empty",
-        "rev": "23d743284b73ae69caf0cb7874edf05c0c631a1f",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "empty",
-        "type": "github"
-      }
-    },
     "flake-compat": {
       "locked": {
         "lastModified": 1767039857,
@@ -308,7 +293,6 @@
       "inputs": {
         "crane": "crane",
         "disko": "disko",
-        "empty": "empty",
         "flake-compat": "flake-compat",
         "flake-parts": "flake-parts",
         "hercules-ci-effects": "hercules-ci-effects",
