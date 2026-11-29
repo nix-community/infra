@@ -9,6 +9,7 @@
           jq
           sops
           ssh-to-age
+          tack
           yq-go
         ];
       };
