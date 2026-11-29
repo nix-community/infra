@@ -1,5 +1,7 @@
 let
-  excludes = [ ];
+  excludes = [
+    ".tack/default.nix"
+  ];
 in
 {
   perSystem =

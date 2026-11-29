@@ -24,7 +24,7 @@ in
 {
   environment.etc =
     let
-      inputsWithDate = lib.filterAttrs (_: input: input ? lastModified) inputs.self.inputs;
+      inputsWithDate = lib.filterAttrs (_: input: input ? lastModified) inputs.nixpkgs;
       flakeAttrs =
         input:
         (lib.mapAttrsToList (n: v: ''${n}="${v}"'') (
