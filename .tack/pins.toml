@@ -38,7 +38,9 @@ url = "github:nix-darwin/nix-darwin"
 url = "github:nix-community/nix-index-database"
 
 [inputs.nixbot]
-url = "github:qowoz/nixbot/infra"
+url = "github:Mic92/nixbot"
+patches = ["https://github.com/qowoz/nixbot/commit/2c6a7cb61b0c16f9bcb1d0fba8e7efca44c3b01a"]
+frozen = "668d85f6c4a837f8e73e632b6a3b2ab0e0e6a4fa"
 
 [inputs.nixbsd]
 url = "github:qowoz/nixbsd/infra"
