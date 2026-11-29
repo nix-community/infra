@@ -106,7 +106,6 @@
 
       perSystem =
         {
-          inputs',
           lib,
           pkgs,
           self',
@@ -162,8 +161,8 @@
                 terraform-validate
                 ;
               inherit (pkgs.hydraPackages) hydra-tests;
-              nixbot-tests = inputs'.nixbot.packages.nixbot.tests.pytest;
-              nixbot-effects-tests = inputs'.nixbot.packages.nixbot-effects.tests.pytest;
+              nixbot-tests = inputs.nixbot.packages.${system}.nixbot.tests.pytest;
+              nixbot-effects-tests = inputs.nixbot.packages.${system}.nixbot-effects.tests.pytest;
               outpaths = pkgs.writeText "outpaths.json" (
                 builtins.toJSON (
                   builtins.mapAttrs (
@@ -176,7 +175,7 @@
               inherit (pkgs.nixosTests)
                 harmonia
                 ;
-              inherit (inputs'.nixbot.checks) nixbot;
+              inherit (inputs.nixbot.checks.${system}) nixbot;
               grafana = pkgs.nixosTests.grafana.provision;
               hydra-install = import "${inputs.hydra}/nixos-tests/install.nix" { inherit pkgs; };
               hydra-limits = import "${inputs.hydra}/nixos-tests/limits.nix" { inherit pkgs; };
