@@ -125,10 +125,12 @@
                   self.darwinConfigurations // self.nixosConfigurations
                 )
               )
-          // lib.mapAttrs' (name: config: lib.nameValuePair "host-${name}" config.config.system.build.vm) (
-            (lib.filterAttrs (_: config: config.pkgs.stdenv.buildPlatform.system == system))
-              self.nixbsdConfigurations
-          )
+          //
+            lib.mapAttrs' (name: config: lib.nameValuePair "host-${name}" config.config.system.build.toplevel)
+              (
+                (lib.filterAttrs (_: config: config.pkgs.stdenv.buildPlatform.system == system))
+                  self.nixbsdConfigurations
+              )
           // pkgs.lib.optionalAttrs (system == "x86_64-linux") (
             let
               inherit (pkgs.nixosTests.victoriametrics)
