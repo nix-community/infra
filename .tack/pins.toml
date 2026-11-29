@@ -8,7 +8,9 @@ treefmt-nix = "treefmt-nix"
 # tombi: format.rules.table-keys-order = "ascending"
 [inputs]
 [inputs.crane]
-url = "github:ipetkov/crane/v0.24.0"
+url = "github:ipetkov/crane"
+tag = "v{version}"
+frozen = "692f7e9ef2ece8125b466f66f2af532b3edaed0d"
 
 [inputs.disko]
 url = "github:nix-community/disko"
