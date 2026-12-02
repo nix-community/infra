@@ -16,7 +16,5 @@
   systemd.services.openstack-init.enableStrictShellChecks = false;
 
   # metadata fetch failing
-  systemd.services.openstack-init.serviceConfig = {
-    TimeoutStartSec = "30s";
-  };
+  systemd.services.openstack-init.enable = false;
 }
