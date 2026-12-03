@@ -29,7 +29,6 @@
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
     nix-index-database.url = "github:nix-community/nix-index-database";
     nixbot.inputs.nixpkgs.follows = "nixpkgs";
-    nixbot.inputs.treefmt-nix.follows = "treefmt-nix";
     nixbot.url = "github:qowoz/nixbot/infra";
     nixbsd-nixpkgs.url = "git+https://github.com/NixOS/nixpkgs?shallow=1&rev=91e8120f66d9b1e913e53d97ac4b20974f2cf196";
     nixbsd.inputs.flake-compat.follows = "flake-compat";

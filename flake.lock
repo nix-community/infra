@@ -171,17 +171,14 @@
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
-        ],
-        "treefmt-nix": [
-          "treefmt-nix"
         ]
       },
       "locked": {
-        "lastModified": 1795904078,
-        "narHash": "sha256-oKyjF3oyjvvkLGyVmfI37Gj9o4tWI9IsieW4dZGxteA=",
+        "lastModified": 1796279538,
+        "narHash": "sha256-wQbB1P/fu6wuZm/qxlBxK9oTh+yyGQB5eDOAx8TfWS4=",
         "owner": "qowoz",
         "repo": "nixbot",
-        "rev": "2c6a7cb61b0c16f9bcb1d0fba8e7efca44c3b01a",
+        "rev": "2373a66e4b8755e056e30c6b80a3f9951f14de76",
         "type": "github"
       },
       "original": {
