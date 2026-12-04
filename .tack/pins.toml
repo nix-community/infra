@@ -1,0 +1,75 @@
+# tombi: format.rules.table-keys-order = "ascending"
+[all_follow]
+flake-compat = "flake-compat"
+flake-parts = "flake-parts"
+nixpkgs = ["nixpkgs", "nixpkgs-lib"]
+treefmt-nix = "treefmt-nix"
+
+# tombi: format.rules.table-keys-order = "ascending"
+[inputs]
+[inputs.crane]
+url = "github:ipetkov/crane"
+tag = "v{version}"
+frozen = "692f7e9ef2ece8125b466f66f2af532b3edaed0d"
+
+[inputs.disko]
+url = "github:nix-community/disko"
+
+[inputs.flake-compat]
+url = "github:NixOS/flake-compat"
+
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
+[inputs.hercules-ci-effects]
+url = "github:qowoz/hercules-ci-effects/infra"
+
+[inputs.hydra]
+url = "github:qowoz/hydra/downstream"
+type = "fetch"
+
+[inputs.lite-config]
+url = "github:yelite/lite-config"
+
+[inputs.nix-darwin]
+url = "github:nix-darwin/nix-darwin"
+
+[inputs.nix-index-database]
+url = "github:nix-community/nix-index-database"
+
+[inputs.nixbot]
+url = "github:Mic92/nixbot"
+patches = ["https://github.com/qowoz/nixbot/commit/2c6a7cb61b0c16f9bcb1d0fba8e7efca44c3b01a"]
+frozen = "21b4bfd2c669e576d98c4ebe7587671d1c4c59fc"
+
+[inputs.nixbsd]
+url = "github:qowoz/nixbsd/infra"
+follows = { nixpkgs = "nixbsd-nixpkgs" }
+
+[inputs.nixbsd-nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst"
+frozen = true
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable-small/nixexprs.tar.zst"
+
+[inputs.nur-update]
+url = "github:nix-community/nur-update"
+
+[inputs.quadlet-nix]
+url = "github:mirkolenz/quadlet-nix"
+
+[inputs.sops-nix]
+url = "github:Mic92/sops-nix"
+
+[inputs.srvos]
+url = "github:nix-community/srvos"
+
+[inputs.systems]
+url = "github:nix-systems/default"
+
+[inputs.treefmt-nix]
+url = "github:numtide/treefmt-nix"
+
+[tack]
+recomposable = true

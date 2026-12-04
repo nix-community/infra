@@ -3,10 +3,9 @@
   system ? builtins.currentSystem,
 }:
 let
-  lock = builtins.fromJSON (builtins.readFile ./flake.lock);
+  lock = builtins.fromJSON (builtins.readFile ./.tack/pins.lock.json);
 
-  root = lock.nodes.${lock.root};
-  inherit (lock.nodes.${root.inputs.flake-compat}.locked)
+  inherit (lock.flake-compat)
     owner
     repo
     rev

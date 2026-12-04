@@ -1,6 +1,8 @@
 { pkgs, ... }:
 let
-  excludes = [ ];
+  excludes = [
+    ".tack/default.nix"
+  ];
 in
 {
   # Used to find the project root
@@ -18,6 +20,7 @@ in
     shellcheck.enable = true;
     statix.enable = true;
     terraform.enable = true;
+    tombi.enable = true;
   };
 
   programs.shfmt = {
