@@ -22,6 +22,7 @@
       config.systemd.package
       pkgs.coreutils
       pkgs.curl
+      pkgs.jq
       pkgs.kexec-tools
     ];
     script = builtins.readFile ./update.bash;
