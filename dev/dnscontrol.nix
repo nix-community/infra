@@ -6,7 +6,10 @@
       packages.dnscontrol-check =
         pkgs.runCommand "dnscontrol-check"
           {
-            buildInputs = [ pkgs.dnscontrol ];
+            buildInputs = [
+              pkgs.dnscontrol
+              pkgs.typescript
+            ];
             files = pkgs.lib.fileset.toSource rec {
               root = ../dnscontrol;
               fileset = pkgs.lib.fileset.unions [
@@ -15,7 +18,9 @@
             };
           }
           ''
-            cd $files
+            cp --no-preserve=mode -rT $files .
+            dnscontrol write-types
+            tsc
             dnscontrol check
             touch $out
           '';
