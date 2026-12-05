@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "lib": [
+      "ES5"
+    ],
+    "noEmit": true,
+    "noImplicitAny": false,
+    "strict": true
+  },
+  "include": [
+    "dnsconfig.js",
+    "types-dnscontrol.d.ts"
+  ]
+}

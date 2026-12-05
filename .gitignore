@@ -11,3 +11,6 @@ result-*
 
 # zensical
 site/
+
+# dnscontrol
+types-dnscontrol.d.ts
