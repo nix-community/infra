@@ -40,6 +40,10 @@
       package = pkgs.nginxMainline;
       enableQuicBPF = true;
 
+      appendHttpConfig = ''
+        add_header_inherit merge;
+      '';
+
       appendConfig = ''
         pcre_jit on;
         worker_cpu_affinity auto;
