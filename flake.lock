@@ -214,11 +214,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795479928,
-        "narHash": "sha256-F+DUc/E5kkK9VjIsQw059x82+jvGam0sbz1i6H9/xXM=",
+        "lastModified": 1796011035,
+        "narHash": "sha256-2ZAsvSHSY31EXEIHR6cqSMcxhiDFgx9Bj8XZ2F0gGlw=",
         "owner": "qowoz",
         "repo": "nixbsd",
-        "rev": "7afc9feb1f149803bbd69189353975447a6a84ec",
+        "rev": "071d083037c96348e732650a5129a5c39dc1a9d1",
         "type": "github"
       },
       "original": {
@@ -230,16 +230,16 @@
     },
     "nixbsd-nixpkgs": {
       "locked": {
-        "lastModified": 1795439858,
-        "narHash": "sha256-uRBNlJWqI5kxovbdMgHynFthg6E8OSIaeKHVMWzNkj4=",
+        "lastModified": 1796664323,
+        "narHash": "sha256-9fHe3LO1dZ1CDuxZHPMprq8z90WoKTDrRkKvh3POYww=",
         "ref": "refs/heads/master",
-        "rev": "91e8120f66d9b1e913e53d97ac4b20974f2cf196",
+        "rev": "2c451a8bd2c1e85d58c2c56eb9defc7002d70e1e",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs"
       },
       "original": {
-        "rev": "91e8120f66d9b1e913e53d97ac4b20974f2cf196",
+        "rev": "2c451a8bd2c1e85d58c2c56eb9defc7002d70e1e",
         "shallow": true,
         "type": "git",
         "url": "https://github.com/NixOS/nixpkgs"
