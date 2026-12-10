@@ -46,7 +46,7 @@ def deploy(c: Context, hosts: str) -> None:
 
     def deploy(h: DeployHost) -> None:
         if h.host.startswith("darwin"):
-            command = "sudo -H darwin-rebuild"
+            command = "darwin-rebuild --sudo"
             target = f"{h.user}@{h.host}"
         else:
             command = "nixos-rebuild --elevate=run0"
