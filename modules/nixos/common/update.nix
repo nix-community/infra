@@ -9,6 +9,7 @@
   # https://github.com/Mic92/dotfiles/blob/020180880d9413e076073889f82c4751a27734e9/nixos/modules/update-prefetch.nix
   # https://github.com/NixOS/nixpkgs/blob/3428bdf3c93a7608615dddd44dec50c3df89b4be/nixos/modules/system/boot/kexec.nix
   # https://github.com/NixOS/nixpkgs/blob/3428bdf3c93a7608615dddd44dec50c3df89b4be/nixos/modules/tasks/auto-upgrade.nix
+  # https://github.com/NixOS/nixpkgs/blob/49c05db108012cda411c4284e6614f56692696e8/nixos/modules/system/activation/switchable-system.nix#L89
   systemd.services.update-host = {
     enable = true;
     restartIfChanged = false;
@@ -22,6 +23,7 @@
       config.systemd.package
       pkgs.coreutils
       pkgs.curl
+      pkgs.jq
       pkgs.kexec-tools
     ];
     script = builtins.readFile ./update.bash;
@@ -44,17 +46,4 @@
   // lib.optionalAttrs (lib.hasPrefix "build" config.networking.hostName) {
     firmware = toString config.hardware.firmware;
   };
-
-  # TODO: upstream?
-  system.systemBuilderCommands =
-    let
-      script = pkgs.writeShellScript "switch-inhibitors-script" config.system.preSwitchChecks.switchInhibitors;
-
-      check = pkgs.writeShellScript "check-switch-inhibitors" ''
-        exec ${script} "$(dirname "$0")"
-      '';
-    in
-    ''
-      ln -s ${check} $out/check-switch-inhibitors
-    '';
 }
