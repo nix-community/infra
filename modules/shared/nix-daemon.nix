@@ -31,6 +31,8 @@ in
       "https://temp-cache.nix-community.org"
     ];
 
+    settings.http3 = true;
+
     # Hard-link duplicated files
     settings.auto-optimise-store = true;
     optimise.automatic = false;
