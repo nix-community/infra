@@ -33,4 +33,27 @@
     buildInputs = [ final.openssl ];
     doCheck = false;
   };
+  switch-inhibitors-diff = final.writeShellApplication {
+    name = "switch-inhibitors-diff";
+    runtimeInputs = [ final.jq ];
+    text = ''
+      jq \
+        --raw-output \
+        --null-input \
+        --rawfile current "$1/switch-inhibitors" \
+        --rawfile newgen "$2/switch-inhibitors" \
+        '
+          ($current | fromjson) as $old |
+          ($newgen | fromjson) as $new |
+          $old |
+          to_entries |
+          map(
+            select(.key | in ($new)) |
+            select(.value != $new.[.key]) |
+            [ .key, ":", .value, "->", $new.[.key] ] | join(" ")
+          ) |
+          join("\n")
+        '
+    '';
+  };
 }
