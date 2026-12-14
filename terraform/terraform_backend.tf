@@ -1,9 +1,5 @@
 terraform {
-  cloud {
-    hostname     = "app.terraform.io"
-    organization = "nix-community"
-    workspaces { name = "infra" }
-  }
+  backend "local" {}
 
   encryption {
     key_provider "pbkdf2" "encryption_key_provider" {
