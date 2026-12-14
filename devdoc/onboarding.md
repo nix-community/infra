@@ -6,10 +6,6 @@
 
 - Add their age key to [sops.json](../sops.json) and run `inv update-sops-files`.
 
-- Add their email in [terraform/locals.tf](../terraform/locals.tf), this will give them access to:
-
-  - [Terraform Cloud](https://app.terraform.io)
-
 - Add their user to the list of `admins` in [modules/nixos/nixbot.nix](../modules/nixos/nixbot.nix).
 
 - Add their user to the list of `hydra-github-users` in [hydra-post-init.nix](../hosts/build03/hydra-post-init.nix).
