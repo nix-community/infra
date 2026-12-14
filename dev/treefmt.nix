@@ -43,6 +43,7 @@ in
           editorconfig-checker = {
             command = pkgs.editorconfig-checker;
             includes = [ "*" ];
+            excludes = [ "*.tfstate" ];
             priority = 9; # last
           };
 
