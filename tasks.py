@@ -80,15 +80,19 @@ def print_keys(c: Context, flake_attr: str) -> None:
     """
     with TemporaryDirectory() as tmpdir:
         decrypt_host_key(flake_attr, tmpdir)
-        key = f"{tmpdir}/var/lib/secrets/ssh_host_ed25519_key"
-        pubkey = subprocess.run(
-            ["ssh-keygen", "-y", "-f", f"{key}"],
-            stdout=subprocess.PIPE,
-            text=True,
-            check=True,
-        )
         print("###### Public keys ######")
-        print(pubkey.stdout)
+        keys = [
+            "var/lib/secrets/ssh_host_ed25519_key",
+            "var/lib/secrets/ssh_host_mldsa44_ed25519_key",
+        ]
+        for key in keys:
+            pubkey = subprocess.run(
+                ["ssh-keygen", "-y", "-f", f"{tmpdir}/{key}"],
+                stdout=subprocess.PIPE,
+                text=True,
+                check=True,
+            )
+            print(pubkey.stdout)
         print("###### Age keys ######")
         subprocess.run(
             ["ssh-to-age"],
@@ -153,6 +157,10 @@ def decrypt_host_key(flake_attr: str, tmpdir: str) -> None:
         "var/lib/secrets/ssh_host_ed25519_key",
         f'["ssh_host_ed25519_key"]["{flake_attr}"]',
     )
+    decrypt(
+        "var/lib/secrets/ssh_host_mldsa44_ed25519_key",
+        f'["ssh_host_mldsa44_ed25519_key"]["{flake_attr}"]',
+    )
     if not flake_attr.startswith("darwin"):
         decrypt(
             "var/lib/secrets/initrd_host_ed25519_key", '["initrd_host_ed25519_key"]'
@@ -168,7 +176,10 @@ def deploy_keys(c: Context, hosts: str) -> None:
 
     def keys(h: DeployHost) -> None:
         hostname = h.host.removesuffix(".nix-community.org")
-        key_paths = ["var/lib/secrets/ssh_host_ed25519_key"]
+        key_paths = [
+            "var/lib/secrets/ssh_host_ed25519_key",
+            "var/lib/secrets/ssh_host_mldsa44_ed25519_key",
+        ]
 
         if h.host.startswith("darwin"):
             target = f"{h.user}@{h.host}"
