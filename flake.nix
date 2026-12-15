@@ -26,7 +26,7 @@
     import-tree.url = "github:qowoz/import-tree/downstream";
     lite-config.url = "github:yelite/lite-config";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
-    nix-darwin.url = "github:nix-darwin/nix-darwin";
+    nix-darwin.url = "github:qowoz/nix-darwin/downstream";
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
     nix-index-database.url = "github:nix-community/nix-index-database";
     nixbot.inputs.nixpkgs.follows = "nixpkgs";
