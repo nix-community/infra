@@ -150,15 +150,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1797294600,
-        "narHash": "sha256-7KdsVYT/7OLM3q+UHeRBkc1SDps+5JZVy4s41kUjAI4=",
-        "owner": "nix-darwin",
+        "lastModified": 1797298751,
+        "narHash": "sha256-7Cik6uSpM8/r0EaAlMACz+SgUbnYspQMRWNwrxe92VI=",
+        "owner": "booxter",
         "repo": "nix-darwin",
-        "rev": "ae70586711ad0be3f5a17b542809c9bc190f207a",
+        "rev": "1c29d5cd25acfb57a242bab28fdc34861bcf3638",
         "type": "github"
       },
       "original": {
-        "owner": "nix-darwin",
+        "owner": "booxter",
+        "ref": "sshd-prepend-config",
         "repo": "nix-darwin",
         "type": "github"
       }
