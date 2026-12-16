@@ -1,6 +1,7 @@
 {
   final,
   inputs,
+  prev,
   ...
 }:
 {
@@ -19,6 +20,15 @@
       wrapProgram $out/bin/nbo --set NIXBOT_URL "https://nixbot.nix-community.org"
     '';
   };
+  nix-eval-jobs =
+    (prev.nix-eval-jobs.override { nixComponents = final.nixVersions.nixComponents_2_36; })
+    .overrideAttrs
+      (prevAttrs: {
+        version = "2.36.0";
+        src = prevAttrs.src.override {
+          hash = "sha256-hagMdrmYvx2TunYM5u53o11/M2CYVV59BIThROt62Lo=";
+        };
+      });
   rfc39 = final.rustPlatform.buildRustPackage {
     pname = "rfc39";
     version = "0-unstable-2026-09-05";
