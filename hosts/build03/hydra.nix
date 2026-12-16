@@ -65,20 +65,21 @@
 
   services.hydra-dev = {
     enable = true;
-    hydraURL = "https://hydra.nix-community.org";
-    notificationSender = "hydra@hydra.nix-community.org";
     port = 3000;
-    useSubstitutes = true;
-    extraConfig = ''
-      max_output_size = ${toString (8 * 1024 * 1024 * 1024)}
+    settings = {
+      base_uri = "https://hydra.nix-community.org";
+      notification_sender = "hydra@hydra.nix-community.org";
+      use-substitutes = true;
 
-      github_client_id = Ov23ligaoPhIyuYCJ1pp
-      github_client_secret_file = ${config.sops.secrets.hydra-github-client-secret.path}
+      max_output_size = 8 * 1024 * 1024 * 1024;
 
-      queue_runner_endpoint = http://localhost:${toString config.services.hydra-queue-runner-dev.rest.port}
+      github_client_id = "Ov23ligaoPhIyuYCJ1pp";
+      github_client_secret_file = config.sops.secrets.hydra-github-client-secret.path;
 
-      ws_endpoint = wss://hydra.nix-community.org/ws
-    '';
+      queue_runner_endpoint = "http://localhost:${toString config.services.hydra-queue-runner-dev.rest.port}";
+
+      ws_endpoint = "wss://hydra.nix-community.org/ws";
+    };
   };
 
   sops.secrets.hydra-github-client-secret = {

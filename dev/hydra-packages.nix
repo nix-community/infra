@@ -5,7 +5,7 @@ final.lib.makeScope final.newScope (
     version = "0.1";
     releaseVersion = "0.1";
     craneLib = inputs.crane.mkLib final;
-    nixComponents = final.nixVersions.nixComponents_2_35;
+    nixComponents = final.nixVersions.nixComponents_2_36;
     rawSrc = inputs.hydra;
   }
 )

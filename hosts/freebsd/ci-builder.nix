@@ -1,4 +1,9 @@
-{ config, inputs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 {
   nixpkgs.overlays = [
     (final: _: {
@@ -7,6 +12,15 @@
       };
     })
   ];
+
+  assertions = [
+    {
+      assertion = config.nix.package.version == pkgs.hydraPackages.hydra.nix.version;
+      message = "keep nix versions in sync";
+    }
+  ];
+
+  nix.package = pkgs.nixVersions.nix_2_36;
 
   services.hydra-queue-builder-dev = {
     enable = true;

@@ -12,6 +12,8 @@
     }
   ];
 
+  nix.package = pkgs.nixVersions.nix_2_36;
+
   nix.settings.cores = config.nix.settings.max-jobs / 4;
 
   # match nixbot timeouts
