@@ -101,6 +101,7 @@
     {
       # disable nixos-tests
       system-features = pkgs.lib.mkForce [ "big-parallel" ];
+      http3 = true;
       max-jobs = 4;
       min-free = asGB 20;
       max-free = asGB 50;
