@@ -40,6 +40,10 @@
     nur-update.url = "github:nix-community/nur-update";
     quadlet-nix.inputs.flake-parts.follows = "flake-parts";
     quadlet-nix.url = "github:mirkolenz/quadlet-nix";
+    secret-bunker.inputs.crane.follows = "crane";
+    secret-bunker.inputs.nixpkgs.follows = "nixpkgs";
+    secret-bunker.inputs.systems.follows = "systems";
+    secret-bunker.url = "github:Mic92/secret-bunker-iroh/systemd";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
     sops-nix.url = "github:Mic92/sops-nix";
     srvos.inputs.nixpkgs.follows = "nixpkgs";
