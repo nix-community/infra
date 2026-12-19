@@ -29,6 +29,8 @@
     script = builtins.readFile ./update.bash;
   };
 
+  environment.systemPackages = [ pkgs.switch-inhibitors-diff ];
+
   systemd.timers.update-host = {
     wantedBy = [ "timers.target" ];
     timerConfig.OnBootSec = "5m";
