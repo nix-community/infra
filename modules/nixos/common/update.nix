@@ -23,7 +23,6 @@
       config.systemd.package
       pkgs.coreutils
       pkgs.curl
-      pkgs.kexec-tools
       pkgs.switch-inhibitors-diff
     ];
     script = builtins.readFile ./update.bash;
