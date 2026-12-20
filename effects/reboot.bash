@@ -26,7 +26,7 @@ export GH_TOKEN="$token"
 
 previous=$(
   gh api \
-    "repos/{owner}/{repo}/issues/$NIXBOT_PR_NUMBER/comments" \
+    "repos/nix-community/infra/issues/$NIXBOT_PR_NUMBER/comments" \
     --paginate \
     --jq '.[] | select(.body | contains("infra-reboot")) | .id'
 )
