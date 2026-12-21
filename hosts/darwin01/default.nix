@@ -16,5 +16,5 @@
   # disable nixos-tests
   nix.settings.system-features = [ "big-parallel" ];
 
-  system.stateVersion = 5;
+  system.stateVersion = 8;
 }
