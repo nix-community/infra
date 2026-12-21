@@ -645,6 +645,14 @@ let
       shell = pkgs.zsh;
       keys = ./keys/iedame;
     }
+    {
+      # lib.maintainers.afh, https://github.com/afh
+      name = "afh";
+      trusted = true;
+      uid = 597;
+      shell = pkgs.zsh;
+      keys = ./keys/afh;
+    }
   ];
 in
 {
