@@ -7,7 +7,6 @@ export NIXOS_REBUILD_NO_SYSTEMD_RUN=1
 cancel_reboot() {
   if [[ -e /run/systemd/shutdown/scheduled ]]; then
     shutdown -c
-    kexec --unload
   fi
 }
 
