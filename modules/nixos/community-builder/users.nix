@@ -618,6 +618,13 @@ let
       shell = pkgs.zsh;
       keys = ./keys/iedame;
     }
+    {
+      # lib.maintainers.diogotcorreia, https://github.com/diogotcorreia
+      name = "diogotcorreia";
+      trusted = true;
+      shell = pkgs.fish;
+      keys = ./keys/diogotcorreia;
+    }
   ];
 in
 {
