@@ -98,16 +98,16 @@
     "hydra": {
       "flake": false,
       "locked": {
-        "lastModified": 1797457779,
-        "narHash": "sha256-Gz+8ffknBkDCfRt0SwgNar0u0N2PYdKFX44oPc5QpPc=",
+        "lastModified": 1797988130,
+        "narHash": "sha256-AyFtH9RvN6+HC68hIId89CEmmv7Cwp30zhPSw8a5h+M=",
         "owner": "qowoz",
         "repo": "hydra",
-        "rev": "9a62c5cb2893dbeb7ad352d6a3d119434a538cac",
+        "rev": "70f6368533058ba62cb21cd36e56073948ecc87b",
         "type": "github"
       },
       "original": {
         "owner": "qowoz",
-        "ref": "downstream",
+        "ref": "instance-downstream",
         "repo": "hydra",
         "type": "github"
       }
