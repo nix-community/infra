@@ -22,7 +22,7 @@
     hercules-ci-effects.inputs.nixpkgs.follows = "nixpkgs";
     hercules-ci-effects.url = "github:qowoz/hercules-ci-effects/infra";
     hydra.flake = false;
-    hydra.url = "github:qowoz/hydra/downstream";
+    hydra.url = "github:qowoz/hydra/instance-downstream";
     import-tree.url = "github:qowoz/import-tree/downstream";
     lite-config.url = "github:yelite/lite-config";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
