@@ -17,7 +17,7 @@
 
         boot.kernelPatches = [
           # https://lists.ubuntu.com/archives/kernel-team/2016-January/068203.html
-          # https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/jammy/patch/?id=c1da50fa6eddad313360249cadcd4905ac9f82ea
+          # https://git.launchpad.net/~ubuntu-kernel/ubuntu/+source/linux/+git/unstable/commit/?id=eba951b4164e742766a2b8494369b1f55fac55e0
           {
             name = "compat_uts_machine";
             patch = ./compat_uts_machine.patch;
