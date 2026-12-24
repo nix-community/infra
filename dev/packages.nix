@@ -1,6 +1,7 @@
 {
   final,
   inputs,
+  prev,
   ...
 }:
 {
@@ -19,6 +20,15 @@
       wrapProgram $out/bin/nbo --set NIXBOT_URL "https://nixbot.nix-community.org"
     '';
   };
+  pkgsStatic = prev.pkgsStatic.extend (
+    _: p: {
+      qemu-user = p.qemu-user.override {
+        gnutls = p.gnutls.overrideAttrs {
+          disallowedReferences = [ ];
+        };
+      };
+    }
+  );
   rfc39 = final.rustPlatform.buildRustPackage {
     pname = "rfc39";
     version = "0-unstable-2026-09-05";
