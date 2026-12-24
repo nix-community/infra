@@ -44,6 +44,13 @@
         add_header_inherit merge;
       '';
 
+      checkConfig.skips = [
+        "proxy_buffering_off" # nixpkgs default
+        "quic_bpf_reuseport" # https://gixy.io/plugins/quic_bpf_reuseport
+        "resolver_external" # https://gixy.io/plugins/resolver_external
+        "ssl_ecdh_curve" # nixpkgs default
+      ];
+
       appendConfig = ''
         pcre_jit on;
         worker_cpu_affinity auto;
