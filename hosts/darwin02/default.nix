@@ -4,6 +4,7 @@
   imports = [
     inputs.self.darwinModules.ci-builder
     inputs.self.darwinModules.remote-builder
+    ./audiomxd.nix
   ];
 
   nix.settings.max-jobs = 10;
