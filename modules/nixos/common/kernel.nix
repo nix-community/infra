@@ -6,7 +6,7 @@
 }:
 let
   llvm = pkgs.llvmPackages;
-  kernel = pkgs.linuxKernel.kernels.linux_6_18;
+  kernel = pkgs.linuxKernel.kernels.linux_7_3;
 in
 {
   config = lib.mkIf (lib.hasPrefix "build" config.networking.hostName) {
