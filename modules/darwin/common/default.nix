@@ -5,6 +5,7 @@
     ../../shared/nix-daemon.nix
     ../../shared/packages.nix
     ./apfs-cleanup.nix
+    ./audiomxd.nix
     ./builder.nix
     ./network.nix
     ./packages.nix
