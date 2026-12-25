@@ -671,5 +671,7 @@ in
 
   users.knownUsers = map (u: u.name) users;
 
+  services.openssh.allowUsers = "all";
+
   nix.settings.trusted-users = map (u: u.name) (builtins.filter (u: u.trusted) users);
 }
