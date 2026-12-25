@@ -21,6 +21,7 @@ theme:
   features:
     - content.action.edit
     - content.code.annotate
+    - content.code.copy
     - content.tabs.link
     - navigation.expand
     - navigation.instant
