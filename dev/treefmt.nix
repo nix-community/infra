@@ -1,5 +1,7 @@
 let
-  excludes = [ ];
+  excludes = [
+    ".tack/default.nix"
+  ];
 in
 {
   perSystem =
@@ -22,6 +24,7 @@ in
           shellcheck.enable = true;
           statix.enable = true;
           terraform.enable = true;
+          tombi.enable = true;
         };
 
         programs.shfmt = {
