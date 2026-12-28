@@ -11,6 +11,7 @@
               deploykitEnv
               jq
               sops
+              tack
               yq-go
             ];
           };
