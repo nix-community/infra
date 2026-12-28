@@ -22,11 +22,14 @@
   };
   pkgsStatic = prev.pkgsStatic.extend (
     _: p: {
-      qemu-user = p.qemu-user.override {
-        gnutls = p.gnutls.overrideAttrs {
-          disallowedReferences = [ ];
-        };
-      };
+      # https://github.com/NixOS/nixpkgs/pull/607815
+      qemu-user = p.qemu-user.overrideAttrs (o: {
+        buildInputs = final.lib.lists.remove p.gnutls o.buildInputs;
+        propagatedBuildInputs = final.lib.lists.remove p.gnutls o.propagatedBuildInputs;
+        configureFlags = final.lib.lists.remove "--enable-gnutls" o.configureFlags ++ [
+          "--disable-gnutls"
+        ];
+      });
     }
   );
   rfc39 = final.rustPlatform.buildRustPackage {
