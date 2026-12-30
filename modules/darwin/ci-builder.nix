@@ -5,9 +5,16 @@
     (import "${inputs.hydra}/darwin-modules/builder-module.nix")
   ];
 
-  services.hydra-queue-builder-dev.settings = {
-    buildCores = 2;
-    maxJobs = 4;
+  nixCommunity.hydra.instances = {
+    standard = {
+      buildCores = 2;
+      maxJobs = 10;
+    };
+    big-parallel = {
+      buildCores = 5;
+      maxJobs = 1;
+      supportedFeatures = [ "big-parallel" ];
+    };
   };
 
   users = {

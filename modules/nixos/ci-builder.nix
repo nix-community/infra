@@ -10,8 +10,24 @@
     (import "${inputs.hydra}/nixos-modules/builder-module.nix")
   ];
 
-  services.hydra-queue-builder-dev.settings = {
-    buildCores = 4;
-    maxJobs = 10;
+  nixCommunity.hydra.instances = {
+    standard = {
+      buildCores = 4;
+      maxJobs = 16;
+    };
+    big-parallel = {
+      buildCores = 30;
+      maxJobs = 1;
+      supportedFeatures = [ "big-parallel" ];
+    };
+    nixos-test = {
+      buildCores = 4;
+      maxJobs = 4;
+      supportedFeatures = [
+        "kvm"
+        "nixos-test"
+        "uid-range"
+      ];
+    };
   };
 }
