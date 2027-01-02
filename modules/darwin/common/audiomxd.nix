@@ -4,7 +4,9 @@
   launchd.daemons.audiomxd-fix = {
     script = ''
       while true; do
-        /usr/bin/pkill -STOP -x audiomxd || true
+        for p in audiomxd PerfPowerServices; do
+          /usr/bin/pkill -STOP -x $p || true
+        done
         sleep 5
       done
     '';
